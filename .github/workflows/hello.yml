@@ -1,4 +1,36 @@
-create-file:
+name: hello
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+  pull_request:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: cart-app
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Say hello
+        run: |
+          echo "Hello, world! Triggered by ${{ github.actor }}"
+          echo "App Name: ${{ env.APP_NAME }}"
+          echo "Greeting: ${{ vars.GREETING }}"
+
+  create-file:
     needs: say-hello
     runs-on: ubuntu-latest
     steps:
